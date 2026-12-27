@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>saybook: say it, and it is in the books</title>
+<meta name="description" content="Type a plain sentence about money and get a balanced journal entry, with the words behind every field.">
+<style>
+:root { --ink: #1b1f3b; --soft: #5d6280; --line: #d5d8e8; --bg: #fff; --tint: #f0f2fb; --go: #3d3fb8; --amount: #ffd84d; --date: #a8e0c0; --account: #ffb9a3; --method: #b9ccff; --party: #e3bdf0; --direction: #cfe08a; --tax: #f5c98a; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.5 Verdana, "DejaVu Sans", sans-serif; font-size: 16px; }
+main { max-width: 980px; margin: 0 auto; padding: 32px 24px 48px; }
+h1 { font-size: 32px; line-height: 1.2; margin: 0 0 10px; }
+h2 { font-size: 18px; margin: 0 0 10px; }
+.intro { max-width: 68ch; margin: 0 0 24px; color: var(--soft); }
+label { display: block; font-weight: 700; margin-bottom: 6px; }
+#text { width: 100%; font: inherit; font-size: 20px; color: inherit; padding: 14px 16px; border: 2px solid var(--ink); border-radius: 8px; }
+.try { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 28px; }
+button { font: inherit; font-size: 15px; text-align: left; color: var(--ink); background: var(--tint); border: 0; border-radius: 6px; padding: 8px 12px; cursor: pointer; }
+button:hover { background: var(--line); }
+:focus-visible { outline: 3px solid var(--go); outline-offset: 2px; }
+#marked { font-size: 24px; line-height: 1.9; margin: 0 0 20px; overflow-wrap: anywhere; }
+mark { color: inherit; padding: 3px 5px; border-radius: 4px; background: var(--c); }
+#ask { background: var(--ink); color: #fff; border-radius: 8px; padding: 18px; margin-bottom: 24px; }
+#ask p { margin: 0 0 12px; font-size: 19px; }
+#ask .choices { display: flex; flex-wrap: wrap; gap: 8px; }
+#ask button { background: #fff; }
+#ask[hidden] { display: none; }
+.out { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 40px; }
+dl { margin: 0; }
+dl div { display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: 10px; padding: 8px 0; border-bottom: 1px solid var(--line); }
+dt { color: var(--soft); }
+dd { margin: 0; }
+dd small { display: block; color: var(--soft); font-size: 14px; }
+table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+th, td { padding: 9px 6px; border-bottom: 1px solid var(--line); text-align: right; }
+th:first-child, td:first-child { text-align: left; }
+tfoot td { font-weight: 700; border-top: 2px solid var(--ink); }
+.muted { color: var(--soft); }
+footer { margin-top: 32px; color: var(--soft); }
+a { color: var(--go); }
+@media (max-width: 760px) { main { padding: 22px 14px; } h1 { font-size: 26px; } #text { font-size: 17px; } #marked { font-size: 19px; } .out { grid-template-columns: minmax(0, 1fr); gap: 28px; } }
+</style>
+</head>
+<body>
+<main>
+<h1>Say it, and it is in the books</h1>
+<p class="intro">Write what happened in your own words. You get a balanced journal entry, the words behind each field are marked, and if something is unclear you get one question instead of a guess.</p>
+<label for="text">What happened?</label>
+<input id="text" autocomplete="off" spellcheck="false">
+<div class="try" id="try"></div>
+<p id="marked"></p>
+<div id="ask" role="status" hidden><p></p><div class="choices"></div></div>
+<div class="out">
+<section><h2>What it understood</h2><dl id="fields"></dl></section>
+<section><h2>The journal entry</h2><div id="entry"></div><p id="memory" class="muted"></p></section>
+</div>
+<footer>It runs on rules in your browser, not on a language model, so the same sentence always gives the same entry. Nothing is sent anywhere. <a href="https://github.com/OstvarH/saybook">Source and tests on GitHub</a></footer>
+</main>
+<script type="module" src="js/web/app.js"></script>
+</body>
+</html>
